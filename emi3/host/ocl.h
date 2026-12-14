@@ -29,7 +29,7 @@ struct ocl_obj
     cl_context          context;
     cl_command_queue    command_queue;
     cl_program          program;
-    cl_event            event;
+//    cl_event            event;
     
     //debug
     char                device_char[50];

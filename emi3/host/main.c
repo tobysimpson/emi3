@@ -35,7 +35,7 @@ int main(int argc, const char * argv[])
     
     //mesh
     struct msh_obj msh;
-    msh.nt = 1000;
+    msh.nt = 100;
     msh.dt = 1e-1f;
     msh.dx = 1e-0f;
     msh.ele.dim = (cl_int3){100,100,100};
@@ -75,7 +75,7 @@ int main(int argc, const char * argv[])
 
     
     //init
-    ocl.err = clEnqueueNDRangeKernel(ocl.command_queue, ele_ini, 3, NULL, (size_t*)&msh.ele.sz, NULL, 0, NULL, &ocl.event);
+    ocl.err = clEnqueueNDRangeKernel(ocl.command_queue, ele_ini, 3, NULL, (size_t*)&msh.ele.sz, NULL, 0, NULL, NULL);
     
     //write
     file_write(&ocl, "gg", &gg, msh.ele.tot, sizeof(cl_int), 0);
@@ -99,12 +99,12 @@ int main(int argc, const char * argv[])
         
         //ie rhs
 //      ocl.err = clEnqueueCopyBuffer(ocl.command_queue, uu, bb, 0, 0, msh.ele.tot*sizeof(cl_float2), 0, NULL, &ocl.event);
-        ocl.err = clEnqueueNDRangeKernel(ocl.command_queue, ele_rhs, 3, NULL, (size_t*)&msh.ele.sz, NULL, 0, NULL, &ocl.event);     //pump
+        ocl.err = clEnqueueNDRangeKernel(ocl.command_queue, ele_rhs, 3, NULL, (size_t*)&msh.ele.sz, NULL, 0, NULL, NULL);     //pump
         
         //ie jacobi
-        for(int k=0; k<100; k++)
+        for(int k=0; k<50; k++)
         {
-            ocl.err = clEnqueueNDRangeKernel(ocl.command_queue, ele_jac, 3, NULL, (size_t*)&msh.ele.sz, NULL, 0, NULL, &ocl.event);
+            ocl.err = clEnqueueNDRangeKernel(ocl.command_queue, ele_jac, 3, NULL, (size_t*)&msh.ele.sz, NULL, 0, NULL, NULL);
         }
     }
 
